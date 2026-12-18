@@ -3,16 +3,20 @@ public:
     bool isPalindrome(int x) {
         if (x < 0) return false;
         if (x < 10) return true;
-        if (x < 100) return x % 11 == 0;
-        if (x % 10 == 0) return false;
 
-        int rev = 0;
+        int div = 1;
 
-        while (x > rev) {
-            rev = rev * 10 + x % 10;
-            x /= 10;
+        while (x / div >= 10)
+            div *= 10;
+
+        while (x) {
+            if (x / div != x % 10)
+                return false;
+
+            x = (x % div) / 10;
+            div /= 100;
         }
 
-        return x == rev || x == rev / 10;
+        return true;
     }
 };
