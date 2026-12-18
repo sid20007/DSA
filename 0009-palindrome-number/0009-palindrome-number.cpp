@@ -1,22 +1,19 @@
 class Solution {
 public:
     bool isPalindrome(int x) {
-        if (x < 0) return false;
-        if (x < 10) return true;
+        if (x < 10)
+            return x >= 0;
 
-        int div = 1;
+        if (x % 10 == 0)
+            return false;
 
-        while (x / div >= 10)
-            div *= 10;
+        int rev = 0;
 
-        while (x) {
-            if (x / div != x % 10)
-                return false;
+        do {
+            rev = rev * 10 + x % 10;
+            x /= 10;
+        } while (x > rev);
 
-            x = (x % div) / 10;
-            div /= 100;
-        }
-
-        return true;
+        return x == rev || x == rev / 10;
     }
 };
