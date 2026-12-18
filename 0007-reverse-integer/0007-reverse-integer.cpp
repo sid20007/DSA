@@ -4,7 +4,8 @@ public:
         int result = 0;
 
         while (x) {
-            if (result > 214748364 || result < -214748364)
+            if (static_cast<unsigned>(result) + 214748364u
+                > 429496728u)
                 return 0;
 
             result = result * 10 + x % 10;
