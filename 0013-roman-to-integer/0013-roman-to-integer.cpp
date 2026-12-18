@@ -1,15 +1,14 @@
 class Solution {
 public:
     int romanToInt(string s) {
-        static constexpr int values[128] = {
-            ['I'] = 1,
-            ['V'] = 5,
-            ['X'] = 10,
-            ['L'] = 50,
-            ['C'] = 100,
-            ['D'] = 500,
-            ['M'] = 1000
-        };
+        int values[128] = {};
+        values['I'] = 1;
+        values['V'] = 5;
+        values['X'] = 10;
+        values['L'] = 50;
+        values['C'] = 100;
+        values['D'] = 500;
+        values['M'] = 1000;
 
         int result = 0, prev = 0;
 
